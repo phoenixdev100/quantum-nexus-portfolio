@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-slate-400 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(189, 0, 255, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(0, 243, 255, 0.05) 0%, transparent 50%);
+  }
+
+  /* Typography hierarchies */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-wider text-slate-100;
+  }
+}
+
+/* Lenis smooth scrolling config */
+html.lenis {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overflow: clip;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Custom Cyber Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 243, 255, 0.15);
+  border-radius: 3px;
+  border: 1px solid rgba(0, 243, 255, 0.05);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 243, 255, 0.4);
+  box-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(4, 4, 12, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 243, 255, 0.07);
+}
+
+.glass-panel-purple {
+  background: rgba(4, 4, 12, 0.55);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(189, 0, 255, 0.08);
+}
+
+/* Cyber Accent Borders and Shadows */
+.cyber-glow-cyan {
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.15);
+  border-color: rgba(0, 243, 255, 0.3);
+}
+
+.cyber-glow-purple {
+  box-shadow: 0 0 15px rgba(189, 0, 255, 0.15);
+  border-color: rgba(189, 0, 255, 0.3);
+}
+
+.cyber-glow-pink {
+  box-shadow: 0 0 15px rgba(255, 0, 127, 0.15);
+  border-color: rgba(255, 0, 127, 0.3);
+}
+
+/* Cyber CRT Overlay Scanline */
+.cyber-scanlines {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.25) 50%
+  );
+  background-size: 100% 4px;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* Glitch text effect helpers */
+.glitch-text {
+  position: relative;
+  text-shadow: 
+    0.05em 0 0 rgba(255, 0, 127, 0.75),
+    -0.025em -0.05em 0 rgba(0, 243, 255, 0.75),
+    0.025em 0.05em 0 rgba(189, 0, 255, 0.75);
+}
+
+/* Interactive custom cursor magnetic targets */
+.cursor-hover-shrink {
+  transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Three.js canvas container constraints */
+#three-canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Hide default cursor only when CustomCursor is active (handles mouse devices) */
+@media (pointer: fine) {
+  .custom-cursor-active, 
+  .custom-cursor-active a, 
+  .custom-cursor-active button, 
+  .custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Active Theory Chromatic Aberration Transition Overlays */
+.transition-glitch-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-sweep-active {
+  animation: glitchSweep 0.5s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes glitchSweep {
+  0% {
+    opacity: 0;
+    transform: scaleY(0);
+    background: rgba(0, 243, 255, 0.5);
+    backdrop-filter: blur(0px);
+  }
+  30% {
+    opacity: 0.9;
+    transform: scaleY(1);
+    background: rgba(189, 0, 255, 0.75);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 100px rgba(0, 243, 255, 0.8);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scaleY(1);
+    background: rgba(255, 0, 127, 0.7);
+  }
+  80% {
+    opacity: 0.8;
+    transform: scaleY(1);
+    background: rgba(0, 243, 255, 0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+    background: transparent;
+    backdrop-filter: blur(0px);
+  }
+}
+
